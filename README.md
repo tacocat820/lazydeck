@@ -4,7 +4,7 @@ An iterator that returns random unique values in the range of 0..=n until there 
 It can handle small samples from big ranges with little memory and time overhead as shown in the third example
 
 # Examples
-This example will output randomly shuffled values from 0 to 100:
+This example will output randomly shuffled values between 0 to 100:
 
 ```rust
 use lazydeck::LazyDeck;
