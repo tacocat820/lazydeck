@@ -7,7 +7,7 @@ use rand::RngExt;
 /// It can handle small samples from big ranges with little memory and time overhead as shown in the third example
 /// 
 /// # Examples
-/// This example will output randomly shuffled values between 0 to 100:
+/// This example will output randomly shuffled values between 0 and 100:
 /// 
 /// ```rust
 /// use lazydeck::LazyDeck;
