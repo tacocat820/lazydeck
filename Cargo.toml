@@ -3,5 +3,13 @@ name = "lazydeck"
 version = "0.1.0"
 edition = "2024"
 
+readme = "README.md"
+repository = "https://github.com/tacocat820/lazydeck"
+license = "MIT"
+keywords = [ "iterator", "lazy", "shuffle", "random" ]
+categories = [ "data-structures", "algorithms" ]
+
+description = "An iterator that returns random unique values in the range of 0..=n until there are none left"
+
 [dependencies]
 rand = "0.10.5"

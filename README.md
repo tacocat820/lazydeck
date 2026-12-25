@@ -4,7 +4,7 @@ An iterator that returns random unique values in the range of 0..=n until there 
 It can handle small samples from big ranges with little memory and time overhead as shown in the third example
 
 # Examples
-The following example will output randomly shuffled values from 0 to 100
+This example will output randomly shuffled values from 0 to 100:
 
 ```rust
 use lazydeck::LazyDeck;
@@ -31,7 +31,7 @@ let mut ld = LazyDeck::new(rng, 100);
 assert!(ld.next() == Some(57))
 ```
 
-The following example will output 100 random unique unsigned integers between zero and one trillion 
+The following example will output 100 random unique unsigned integers between zero and one trillion:
 
 ```rust
 use lazydeck::LazyDeck;
