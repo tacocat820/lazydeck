@@ -1,11 +1,8 @@
 [package]
 name = "lazydeck"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
-authors = [
-"tacocat820", 
-"lina-torovoltas"
-]
+authors = [ "tacocat820", "lina-torovoltas" ]
 
 readme = "README.md"
 repository = "https://github.com/tacocat820/lazydeck"
@@ -13,7 +10,7 @@ license = "MIT"
 keywords = [ "iterator", "lazy", "shuffle", "random" ]
 categories = [ "data-structures", "algorithms" ]
 
-description = "An iterator that returns random unique values in the range of 0..=n until there are none left"
+description = "An iterator that returns random unique values in the range of 0..n until there are none left"
 
 [dependencies]
 rand = "0.10.5"

@@ -2,7 +2,7 @@ use rustc_hash::FxHashMap;
 
 use rand::RngExt;
 
-/// An iterator that returns random unique values in the range of 0..=n until there are none left
+/// An iterator that returns random unique values in the range of 0..n until there are none left
 /// 
 /// It can handle small samples from big ranges with little memory and time overhead as shown in the third example
 /// 
@@ -13,7 +13,7 @@ use rand::RngExt;
 /// use lazydeck::LazyDeck;
 /// 
 /// let rng = rand::rng();
-/// let mut deck = LazyDeck::new(rng, 100);
+/// let mut deck = LazyDeck::new(rng, 101);
 /// 
 /// for i in deck {
 ///     print!("{} ", i);
@@ -66,7 +66,7 @@ impl<T: RngExt> LazyDeck<T> {
         LazyDeck { 
             rng, 
             swaps : FxHashMap::default(),
-            i : n + 1,
+            i : n,
         }
     }
 }
@@ -107,7 +107,7 @@ mod tests {
             items.push(i);
         }
 
-        assert!(items.len() == 101);
+        assert!(items.len() == 100);
 
         let mut seen = HashSet::new();
         assert!(items.iter().any(|item| !seen.insert(item)) == false)
@@ -142,7 +142,7 @@ mod tests {
         let rng = rand::rng();
         let mut deck = LazyDeck::new(rng, 100);
 
-        for _ in 0..101 {
+        for _ in 0..100 {
             assert!(deck.next().is_some());
         }
 
@@ -154,8 +154,7 @@ mod tests {
         let rng = rand::rng();
         let mut deck = LazyDeck::new(rng, 0);
 
-        assert_eq!(deck.next(), Some(0));
-        assert!(deck.next().is_none())
+        assert!(deck.next().is_none());
     }
 
     #[test]
@@ -181,6 +180,6 @@ mod tests {
 
         items.sort();
 
-        assert_eq!(items, vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        assert_eq!(items, vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
     }
 }
