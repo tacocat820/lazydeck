@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use rustc_hash::FxHashMap;
 
 use rand::RngExt;
 
@@ -58,14 +58,14 @@ use rand::RngExt;
 /// 
 pub struct LazyDeck<T: RngExt> {
     rng : T,
-    swaps : HashMap<usize, usize>,
+    swaps : FxHashMap<usize, usize>,
     i : usize,
 }
 impl<T: RngExt> LazyDeck<T> {
     pub fn new(rng : T, n : usize) -> LazyDeck<T> {
         LazyDeck { 
             rng, 
-            swaps : HashMap::new(),
+            swaps : FxHashMap::default(),
             i : n + 1,
         }
     }

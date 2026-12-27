@@ -13,3 +13,4 @@ description = "An iterator that returns random unique values in the range of 0..
 
 [dependencies]
 rand = "0.10.5"
+rustc-hash = "2"
