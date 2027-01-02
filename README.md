@@ -1,5 +1,5 @@
 # Lazydeck
-An iterator that returns random unique values in the range of 0..=n until there are none left
+An iterator that returns random unique values in the range of 0..n until there are none left
 
 It can handle small samples from big ranges with little memory and time overhead as shown in the third example
 
@@ -10,7 +10,7 @@ This example will output randomly shuffled values between 0 and 100:
 use lazydeck::LazyDeck;
 
 let rng = rand::rng();
-let mut deck = LazyDeck::new(rng, 100);
+let mut deck = LazyDeck::new(rng, 101);
 
 for i in deck {
     print!("{} ", i);
